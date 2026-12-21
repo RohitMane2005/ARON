@@ -1,0 +1,31 @@
+{
+  "name": "web_search",
+  "display_name": "Web Search",
+  "description": "Search the web, open URLs in the default browser",
+  "version": "1.0.0",
+  "risk_tier": 0,
+  "actions": [
+    {
+      "name": "search_web",
+      "description": "Search the web using the default browser. Opens a Google search with the given query.",
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "The search query to look up on the web"
+        }
+      },
+      "risk_tier": 0
+    },
+    {
+      "name": "open_url",
+      "description": "Open a specific URL in the default web browser",
+      "parameters": {
+        "url": {
+          "type": "string",
+          "description": "The URL to open (e.g., 'https://github.com')"
+        }
+      },
+      "risk_tier": 0
+    }
+  ]
+}

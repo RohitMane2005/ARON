@@ -1,0 +1,26 @@
+{
+  "name": "clipboard",
+  "display_name": "Clipboard",
+  "description": "Read from and write to the system clipboard",
+  "version": "1.0.0",
+  "risk_tier": 0,
+  "actions": [
+    {
+      "name": "read_clipboard",
+      "description": "Read the current contents of the system clipboard",
+      "parameters": {},
+      "risk_tier": 0
+    },
+    {
+      "name": "write_clipboard",
+      "description": "Copy text to the system clipboard",
+      "parameters": {
+        "text": {
+          "type": "string",
+          "description": "The text to copy to the clipboard"
+        }
+      },
+      "risk_tier": 1
+    }
+  ]
+}

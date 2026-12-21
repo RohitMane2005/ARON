@@ -1,0 +1,54 @@
+{
+  "name": "system_control",
+  "display_name": "System Control",
+  "description": "Control Windows system: launch/close applications, adjust volume, take screenshots",
+  "version": "1.0.0",
+  "risk_tier": 1,
+  "actions": [
+    {
+      "name": "launch_app",
+      "description": "Launch an application by name (e.g., 'notepad', 'calculator', 'chrome', 'vscode')",
+      "parameters": {
+        "app_name": {
+          "type": "string",
+          "description": "The name of the application to launch (e.g., 'notepad', 'chrome', 'spotify')"
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "close_app",
+      "description": "Close/kill a running application by name",
+      "parameters": {
+        "app_name": {
+          "type": "string",
+          "description": "The name of the application to close"
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "set_volume",
+      "description": "Set the system volume to a specific percentage (0-100)",
+      "parameters": {
+        "level": {
+          "type": "integer",
+          "description": "Volume level as a percentage (0 = mute, 100 = max)"
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "toggle_mute",
+      "description": "Toggle system audio mute/unmute",
+      "parameters": {},
+      "risk_tier": 1
+    },
+    {
+      "name": "take_screenshot",
+      "description": "Take a screenshot of the entire screen and save it",
+      "parameters": {},
+      "risk_tier": 0
+    }
+  ]
+}

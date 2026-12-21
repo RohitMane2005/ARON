@@ -1,0 +1,50 @@
+{
+  "name": "gui_automation",
+  "display_name": "GUI & Keyboard Automation",
+  "description": "Control keyboard and mouse to type text, comments, press hotkeys, and interact with on-screen applications",
+  "version": "1.0.0",
+  "risk_tier": 1,
+  "actions": [
+    {
+      "name": "type_text",
+      "description": "Type text or comments into the currently active window or input box (e.g. YouTube comment, WhatsApp message, Code editor)",
+      "parameters": {
+        "text": {
+          "type": "string",
+          "description": "The text or comment to type"
+        },
+        "press_enter": {
+          "type": "boolean",
+          "description": "Whether to press Enter after typing (to submit comment/message)"
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "press_hotkey",
+      "description": "Press a keyboard shortcut (e.g. 'ctrl+s', 'enter', 'tab', 'alt+tab', 'ctrl+c', 'ctrl+v')",
+      "parameters": {
+        "keys": {
+          "type": "string",
+          "description": "Key or combination to press (e.g. 'enter', 'ctrl+s', 'ctrl+enter', 'tab', 'escape')"
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "click_screen",
+      "description": "Click at specific coordinates on the screen",
+      "parameters": {
+        "x": {
+          "type": "integer",
+          "description": "X coordinate on screen"
+        },
+        "y": {
+          "type": "integer",
+          "description": "Y coordinate on screen"
+        }
+      },
+      "risk_tier": 1
+    }
+  ]
+}

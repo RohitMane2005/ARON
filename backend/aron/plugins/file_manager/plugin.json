@@ -1,0 +1,108 @@
+{
+  "name": "file_manager",
+  "display_name": "File Manager",
+  "description": "Browse, create, read, and delete files and folders on the filesystem — scoped to Aron's allowed workspace, with soft-delete/trash so destructive actions are recoverable.",
+  "version": "2.0.0",
+  "risk_tier": 0,
+  "actions": [
+    {
+      "name": "list_files",
+      "description": "List files and folders in a directory",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path to the directory to list" }
+      },
+      "risk_tier": 0
+    },
+    {
+      "name": "read_file",
+      "description": "Read the contents of a text file",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path to the file to read" }
+      },
+      "risk_tier": 0
+    },
+    {
+      "name": "create_file",
+      "description": "Create a new file with the given content. If a file already exists at this path, its previous content is backed up to trash before being overwritten.",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path for the new file" },
+        "content": { "type": "string", "description": "Content to write to the file" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "create_folder",
+      "description": "Create a new folder (and any parent directories)",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path for the new folder" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "delete_file",
+      "description": "Move a file to Aron's trash. NOT permanent — it can be restored with restore_file, or permanently removed later with empty_trash.",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path to the file to delete" }
+      },
+      "risk_tier": 2
+    },
+    {
+      "name": "delete_folder",
+      "description": "Move a folder (and its contents) to Aron's trash. NOT permanent — it can be restored with restore_file, or permanently removed later with empty_trash.",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path to the folder to delete" }
+      },
+      "risk_tier": 2
+    },
+    {
+      "name": "edit_file",
+      "description": "Overwrite an existing file with new content. The previous content is automatically backed up to trash before being overwritten, so this can be undone.",
+      "parameters": {
+        "path": { "type": "string", "description": "Path to the file to edit" },
+        "content": { "type": "string", "description": "The complete new content of the file" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "replace_in_file",
+      "description": "Find and replace specific text inside a file without overwriting the whole file. Previous content is backed up to trash first.",
+      "parameters": {
+        "path": { "type": "string", "description": "Path to the target file" },
+        "target": { "type": "string", "description": "Exact text or code snippet to find and replace" },
+        "replacement": { "type": "string", "description": "New text or code to insert in place of target" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "append_to_file",
+      "description": "Append text or code to the end of an existing file. Previous content is backed up to trash first.",
+      "parameters": {
+        "path": { "type": "string", "description": "Path to the file to append to" },
+        "content": { "type": "string", "description": "Content to append at the end of the file" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "restore_file",
+      "description": "Restore a previously trashed or backed-up file/folder to its original location.",
+      "parameters": {
+        "trash_id": { "type": "string", "description": "The trash_id / backup_id returned when the item was deleted or overwritten" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "list_trash",
+      "description": "List everything currently in Aron's trash (soft-deleted files/folders and pre-edit backups).",
+      "parameters": {},
+      "risk_tier": 0
+    },
+    {
+      "name": "empty_trash",
+      "description": "PERMANENTLY delete one item from trash (if trash_id given) or everything in trash. This is the only irreversible delete in the file manager.",
+      "parameters": {
+        "trash_id": { "type": "string", "description": "Optional: permanently delete only this item. Omit to empty all of trash.", "required": false }
+      },
+      "risk_tier": 2
+    }
+  ]
+}

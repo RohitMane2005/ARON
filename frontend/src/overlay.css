@@ -1,0 +1,548 @@
+/* ═══════════════════════════════════════════════════════════════
+   Aron Overlay — Glassmorphic Floating Chat Panel
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --ov-bg: rgba(12, 12, 20, 0.82);
+  --ov-bg-solid: #0c0c14;
+  --ov-border: rgba(100, 120, 255, 0.15);
+  --ov-border-hover: rgba(100, 120, 255, 0.35);
+  --ov-accent: #6c7bff;
+  --ov-accent-glow: rgba(108, 123, 255, 0.3);
+  --ov-text: #e4e6f0;
+  --ov-text-muted: #7a7f9a;
+  --ov-text-dim: #50546e;
+  --ov-surface: rgba(255, 255, 255, 0.04);
+  --ov-surface-hover: rgba(255, 255, 255, 0.07);
+  --ov-danger: #ff4d6a;
+  --ov-success: #3ddc84;
+  --ov-radius: 16px;
+  --ov-radius-sm: 10px;
+  --ov-font: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Collapsed Orb ─────────────────────────────────────────── */
+
+.overlay-collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.overlay-orb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #0c0c14 100%);
+  border: 1.5px solid var(--ov-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(108, 123, 255, 0.1);
+}
+
+.overlay-orb:hover {
+  transform: scale(1.1);
+  border-color: var(--ov-border-hover);
+  box-shadow:
+    0 6px 30px rgba(0, 0, 0, 0.6),
+    0 0 20px var(--ov-accent-glow);
+}
+
+.overlay-orb-icon {
+  font-family: var(--ov-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ov-accent);
+  text-shadow: 0 0 12px var(--ov-accent-glow);
+}
+
+.overlay-orb-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--ov-text-dim);
+  animation: orb-spin 3s linear infinite;
+  opacity: 0.4;
+}
+
+.overlay-orb-ring.connected {
+  border-top-color: var(--ov-success);
+  opacity: 0.7;
+}
+
+@keyframes orb-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Expanded Panel Root ───────────────────────────────────── */
+
+.overlay-root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ov-font);
+  color: var(--ov-text);
+  background: var(--ov-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--ov-border);
+  border-radius: var(--ov-radius);
+  overflow: hidden;
+  box-shadow:
+    0 8px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(108, 123, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: overlay-appear 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes overlay-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Title Bar ─────────────────────────────────────────────── */
+
+.overlay-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--ov-border);
+  cursor: move;
+  -webkit-app-region: drag;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.overlay-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overlay-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--ov-accent), #8b5cf6);
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.overlay-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ov-text-dim);
+  transition: background 0.3s;
+}
+
+.overlay-status-dot.connected {
+  background: var(--ov-success);
+  box-shadow: 0 0 8px rgba(61, 220, 132, 0.5);
+}
+
+.overlay-status-dot.connecting {
+  background: #f59e0b;
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.overlay-titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.overlay-btn-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ov-text-muted);
+  font-size: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  -webkit-app-region: no-drag;
+}
+
+.overlay-btn-icon:hover {
+  background: var(--ov-surface-hover);
+  color: var(--ov-text);
+}
+
+.overlay-btn-icon.close:hover {
+  background: rgba(255, 77, 106, 0.15);
+  color: var(--ov-danger);
+}
+
+.overlay-btn-icon.protection.active {
+  color: var(--ov-success);
+}
+
+/* ── Chat Area ─────────────────────────────────────────────── */
+
+.overlay-chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+
+.overlay-chat::-webkit-scrollbar {
+  width: 5px;
+}
+
+.overlay-chat::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overlay-chat::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.overlay-chat::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Empty state */
+.overlay-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--ov-text-dim);
+  font-size: 13px;
+}
+
+.overlay-empty-icon {
+  font-size: 36px;
+  color: var(--ov-accent);
+  opacity: 0.4;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.overlay-empty kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-family: var(--ov-font);
+  background: var(--ov-surface);
+  border: 1px solid var(--ov-border);
+  border-radius: 5px;
+  color: var(--ov-text-muted);
+}
+
+/* Messages */
+.overlay-msg {
+  display: flex;
+  gap: 10px;
+  animation: msg-in 0.25s ease-out;
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay-msg-avatar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.overlay-msg.user .overlay-msg-avatar {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ov-text-muted);
+}
+
+.overlay-msg.assistant .overlay-msg-avatar {
+  background: linear-gradient(135deg, var(--ov-accent), #8b5cf6);
+  color: #fff;
+}
+
+.overlay-msg-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.overlay-msg-content p {
+  font-size: 13px;
+  line-height: 1.55;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.overlay-msg.user .overlay-msg-content p {
+  color: var(--ov-text);
+}
+
+.overlay-msg.assistant .overlay-msg-content p {
+  color: var(--ov-text);
+}
+
+.overlay-msg-meta {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--ov-text-dim);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* Thinking dots */
+.overlay-thinking {
+  display: flex;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.overlay-thinking span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ov-accent);
+  opacity: 0.4;
+  animation: think-pulse 1.4s ease-in-out infinite;
+}
+
+.overlay-thinking span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.overlay-thinking span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes think-pulse {
+  0%, 80%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Capture Preview ───────────────────────────────────────── */
+
+.overlay-capture-preview {
+  position: relative;
+  padding: 0 14px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.overlay-capture-preview img {
+  width: 100%;
+  max-height: 100px;
+  object-fit: cover;
+  border-radius: var(--ov-radius-sm);
+  border: 1px solid var(--ov-border);
+  opacity: 0.8;
+}
+
+.overlay-capture-dismiss {
+  position: absolute;
+  top: 4px;
+  right: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.overlay-capture-dismiss:hover {
+  background: var(--ov-danger);
+}
+
+/* ── Input Area ────────────────────────────────────────────── */
+
+.overlay-input-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--ov-border);
+  background: rgba(255, 255, 255, 0.015);
+  flex-shrink: 0;
+}
+
+.overlay-capture-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ov-radius-sm);
+  border: 1px solid var(--ov-border);
+  background: var(--ov-surface);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.overlay-capture-btn:hover:not(:disabled) {
+  border-color: var(--ov-border-hover);
+  background: var(--ov-surface-hover);
+  box-shadow: 0 0 12px var(--ov-accent-glow);
+}
+
+.overlay-capture-btn.capturing {
+  animation: capture-pulse 1s ease-in-out infinite;
+}
+
+@keyframes capture-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.overlay-capture-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.overlay-input {
+  flex: 1;
+  min-height: 36px;
+  max-height: 100px;
+  padding: 8px 12px;
+  border: 1px solid var(--ov-border);
+  border-radius: var(--ov-radius-sm);
+  background: var(--ov-surface);
+  color: var(--ov-text);
+  font-family: var(--ov-font);
+  font-size: 13px;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.overlay-input::placeholder {
+  color: var(--ov-text-dim);
+}
+
+.overlay-input:focus {
+  border-color: var(--ov-accent);
+  box-shadow: 0 0 0 2px rgba(108, 123, 255, 0.12);
+}
+
+.overlay-send-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ov-radius-sm);
+  border: none;
+  background: linear-gradient(135deg, var(--ov-accent), #8b5cf6);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  box-shadow: 0 2px 10px rgba(108, 123, 255, 0.25);
+  -webkit-app-region: no-drag;
+}
+
+.overlay-send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(108, 123, 255, 0.4);
+}
+
+.overlay-send-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.overlay-send-btn:active:not(:disabled) {
+  transform: translateY(0);
+}

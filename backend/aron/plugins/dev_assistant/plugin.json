@@ -1,0 +1,69 @@
+{
+  "name": "dev_assistant",
+  "display_name": "Developer Assistant",
+  "description": "Developer workflow tools: git operations, allowlisted package-manager/build commands, opening projects in an editor, and a supervised edit-test-fix loop.",
+  "version": "2.0.0",
+  "risk_tier": 1,
+  "actions": [
+    {
+      "name": "open_project",
+      "description": "Open a project folder in VS Code or the default code editor",
+      "parameters": {
+        "path": { "type": "string", "description": "Absolute path to the project directory" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "run_command",
+      "description": "Run an allowlisted command (e.g. 'npm install', 'pip list', 'pytest'). Only known dev-tooling programs may run — no general shell scripts.",
+      "parameters": {
+        "command": { "type": "string", "description": "The command to run, e.g. 'npm install' or 'pytest -q'" },
+        "cwd": { "type": "string", "description": "Working directory. Defaults to home directory. Must be inside Aron's allowed workspace.", "required": false }
+      },
+      "risk_tier": 2
+    },
+    {
+      "name": "git_status",
+      "description": "Show git status of a repository (modified files, branch, etc.)",
+      "parameters": {
+        "repo_path": { "type": "string", "description": "Path to the git repository" }
+      },
+      "risk_tier": 0
+    },
+    {
+      "name": "git_commit",
+      "description": "Stage all changes and create a git commit with a message",
+      "parameters": {
+        "repo_path": { "type": "string", "description": "Path to the git repository" },
+        "message": { "type": "string", "description": "Commit message" }
+      },
+      "risk_tier": 2
+    },
+    {
+      "name": "git_pull",
+      "description": "Pull latest changes from remote",
+      "parameters": {
+        "repo_path": { "type": "string", "description": "Path to the git repository" }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "git_push",
+      "description": "Push local commits to remote",
+      "parameters": {
+        "repo_path": { "type": "string", "description": "Path to the git repository" }
+      },
+      "risk_tier": 2
+    },
+    {
+      "name": "auto_fix_and_test",
+      "description": "Run a test/build command in a project; if it fails, have Aron read the most likely file, propose a targeted fix, apply it, and retry — up to a fixed number of iterations. One confirmation authorizes the whole bounded loop. Every iteration and file edit is individually audited and pre-edit content is backed up to trash for easy revert.",
+      "parameters": {
+        "project_path": { "type": "string", "description": "Absolute path to the project directory" },
+        "test_command": { "type": "string", "description": "The allowlisted test/build command to run, e.g. 'pytest -q' or 'npm test'" },
+        "max_iterations": { "type": "integer", "description": "Optional override for the max fix attempts (defaults to server config, e.g. 6)", "required": false }
+      },
+      "risk_tier": 2
+    }
+  ]
+}

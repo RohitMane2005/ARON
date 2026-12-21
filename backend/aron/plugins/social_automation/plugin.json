@@ -1,0 +1,125 @@
+{
+  "name": "social_automation",
+  "display_name": "Social & Media Automation",
+  "description": "Automate messaging, YouTube video search & playback, WhatsApp, Instagram, LinkedIn, X/Twitter, and Reddit",
+  "version": "2.0.0",
+  "risk_tier": 1,
+  "actions": [
+    {
+      "name": "send_whatsapp_message",
+      "description": "Send or compose a WhatsApp message to a phone number or contact. Copies message to clipboard and opens WhatsApp chat ready to send.",
+      "parameters": {
+        "phone_number": {
+          "type": "string",
+          "description": "Phone number with country code (e.g. '919876543210' or '+1234567890') or contact name"
+        },
+        "message": {
+          "type": "string",
+          "description": "Message text to send"
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "post_linkedin",
+      "description": "Create and post an update or article on LinkedIn. Copies the full post content and hashtags to clipboard and opens the LinkedIn post composer.",
+      "parameters": {
+        "content": {
+          "type": "string",
+          "description": "The text content of the LinkedIn post"
+        },
+        "hashtags": {
+          "type": "string",
+          "description": "Comma-separated or space-separated hashtags (e.g. '#AI #Tech #Coding')",
+          "required": false
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "post_twitter_x",
+      "description": "Create and post a tweet or thread on X (Twitter). Opens the tweet composer with pre-filled content and hashtags.",
+      "parameters": {
+        "text": {
+          "type": "string",
+          "description": "The tweet text content (under 280 chars or full thread)"
+        },
+        "hashtags": {
+          "type": "string",
+          "description": "Hashtags to append (e.g. '#Aron #Dev')",
+          "required": false
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "post_instagram",
+      "description": "Prepare and create an Instagram post or Reel. Copies caption and hashtags to clipboard and opens the Instagram creation interface.",
+      "parameters": {
+        "caption": {
+          "type": "string",
+          "description": "The post caption and description"
+        },
+        "hashtags": {
+          "type": "string",
+          "description": "Instagram hashtags (e.g. '#reels #coding #ai')",
+          "required": false
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "post_reddit",
+      "description": "Draft and submit a post on Reddit. Pre-fills title, subreddit, and body in the Reddit submission interface.",
+      "parameters": {
+        "subreddit": {
+          "type": "string",
+          "description": "Target subreddit name (e.g. 'programming', 'artificial', 'reactjs')"
+        },
+        "title": {
+          "type": "string",
+          "description": "Post title"
+        },
+        "body": {
+          "type": "string",
+          "description": "Post body text or markdown",
+          "required": false
+        }
+      },
+      "risk_tier": 1
+    },
+    {
+      "name": "search_youtube",
+      "description": "Search YouTube for a video title, topic, or song, and open the results or play the top result.",
+      "parameters": {
+        "query": {
+          "type": "string",
+          "description": "Video title, song name, or search topic"
+        }
+      },
+      "risk_tier": 0
+    },
+    {
+      "name": "open_instagram",
+      "description": "Open Instagram or view a specific user profile or hashtag",
+      "parameters": {
+        "target": {
+          "type": "string",
+          "description": "Instagram username, search term, or leave empty for home feed"
+        }
+      },
+      "risk_tier": 0
+    },
+    {
+      "name": "open_chatgpt_prompt",
+      "description": "Open ChatGPT in browser with a specific question or prompt pre-loaded",
+      "parameters": {
+        "prompt": {
+          "type": "string",
+          "description": "The prompt or question to send to ChatGPT"
+        }
+      },
+      "risk_tier": 0
+    }
+  ]
+}

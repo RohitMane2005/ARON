@@ -1,0 +1,25 @@
+{
+  "name": "terminal",
+  "display_name": "Terminal",
+  "description": "Execute a fixed allowlist of dev-tooling commands (git, npm, pip, python, node, etc.) via direct argv execution — no shell is used, so shell metacharacters in arguments have no special effect. Requires user confirmation.",
+  "version": "2.0.0",
+  "risk_tier": 2,
+  "actions": [
+    {
+      "name": "run_command",
+      "description": "Run an allowlisted command (e.g. 'git status', 'npm install', 'python --version', 'pytest'). General shell/PowerShell scripts are not supported — only a fixed set of known programs may run. Requires user confirmation.",
+      "parameters": {
+        "command": {
+          "type": "string",
+          "description": "The command to run, e.g. 'git status' or 'npm install express'"
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Optional working directory. Defaults to the user's home directory. Must be inside Aron's allowed workspace.",
+          "required": false
+        }
+      },
+      "risk_tier": 2
+    }
+  ]
+}

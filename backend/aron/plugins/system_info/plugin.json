@@ -1,0 +1,32 @@
+{
+  "name": "system_info",
+  "display_name": "System Information",
+  "description": "Get system information: CPU, RAM, disk usage, battery, running processes, uptime",
+  "version": "1.0.0",
+  "risk_tier": 0,
+  "actions": [
+    {
+      "name": "get_system_info",
+      "description": "Get comprehensive system information including CPU, memory, disk, battery, and uptime",
+      "parameters": {},
+      "risk_tier": 0
+    },
+    {
+      "name": "list_processes",
+      "description": "List running processes sorted by memory or CPU usage",
+      "parameters": {
+        "sort_by": {
+          "type": "string",
+          "description": "Sort by 'memory' or 'cpu'. Defaults to 'memory'.",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Max number of processes to return. Defaults to 15.",
+          "required": false
+        }
+      },
+      "risk_tier": 0
+    }
+  ]
+}

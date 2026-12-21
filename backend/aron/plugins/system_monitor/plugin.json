@@ -1,0 +1,30 @@
+{
+  "name": "system_monitor",
+  "display_name": "System Monitor",
+  "description": "Get real-time system metrics: CPU usage, memory, disk, running processes",
+  "version": "1.0.0",
+  "risk_tier": 0,
+  "actions": [
+    {
+      "name": "get_system_stats",
+      "description": "Get current CPU usage, memory usage, disk usage, and uptime",
+      "parameters": {},
+      "risk_tier": 0
+    },
+    {
+      "name": "list_processes",
+      "description": "List the top running processes sorted by CPU or memory usage",
+      "parameters": {
+        "sort_by": {
+          "type": "string",
+          "description": "Sort processes by 'cpu' or 'memory'. Defaults to 'cpu'."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Number of top processes to return. Defaults to 10."
+        }
+      },
+      "risk_tier": 0
+    }
+  ]
+}
